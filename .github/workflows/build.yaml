@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+          # No dependencies, so no go.sum to key a cache on.
+          cache: false
 
       - name: gofmt
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
@@ -50,6 +52,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+          # No dependencies, so no go.sum to key a cache on.
+          cache: false
 
       - name: Build ${{ env.BIN }}
         env:

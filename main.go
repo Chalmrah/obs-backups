@@ -343,8 +343,8 @@ func writeZip(zipPath, srcDir string) (files, skipped int, size int64, err error
 	}
 	defer func() {
 		if err != nil {
-			f.Close()
-			os.Remove(tmpPath)
+			_ = f.Close()
+			_ = os.Remove(tmpPath)
 		}
 	}()
 
@@ -404,7 +404,7 @@ func writeZip(zipPath, srcDir string) (files, skipped int, size int64, err error
 			skipped++
 			return nil
 		}
-		defer in.Close()
+		defer func() { _ = in.Close() }()
 
 		hdr, err := zip.FileInfoHeader(info)
 		if err != nil {
@@ -467,7 +467,7 @@ func verifyZip(zipPath string, wantFiles int) error {
 	if err != nil {
 		return err
 	}
-	defer zr.Close()
+	defer func() { _ = zr.Close() }()
 
 	var got int
 	for _, e := range zr.File {
@@ -480,10 +480,10 @@ func verifyZip(zipPath string, wantFiles int) error {
 		}
 		// Reading to EOF makes the reader check the entry's CRC32.
 		if _, err := io.Copy(io.Discard, rc); err != nil {
-			rc.Close()
+			_ = rc.Close()
 			return fmt.Errorf("%s: %w", e.Name, err)
 		}
-		rc.Close()
+		_ = rc.Close()
 		got++
 	}
 	if got != wantFiles {
