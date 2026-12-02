@@ -1,0 +1,8 @@
+# Build output
+*.exe
+/OBSBackups-*
+/dist/
+
+# Backups written by test runs
+OBS-Backup-*.zip
+*.zip.partial
